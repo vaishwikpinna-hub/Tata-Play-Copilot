@@ -1,0 +1,43 @@
+========================================================================
+PART B — TASK 2: MODELLING TABLE, STRATIFIED SPLIT & LEAKAGE REPORT
+========================================================================
+Subscribers input      : data\clean\subscribers.csv
+Recharges input        : data\clean\recharges.csv
+Observation window     : 2025-10-01 to 2026-03-31
+Modelling table output : outputs\churn_modelling_table.csv
+Split manifest output  : outputs\churn_split_manifest.json
+
+1. FEATURE ENGINEERING SUMMARY
+------------------------------------------------------------------------
+Modelling rows                  : 2,400
+Numerical features (12)         : tenure_months, age, add_on_count, monthly_recharge_inr, hours_watched_per_week, hd_hours_per_week, sports_hours_per_week, channels_watched, support_calls_90d, n_success_6m, n_failed_6m, recency_days
+Categorical features (4)        : city, plan_id, payment_mode, auto_renew
+Recharges in window             : 12,985
+Recharges after cutoff excluded : 0
+Missing recency_days            : 76
+Missing age (preserved)         : 104
+Missing payment_mode (preserved): 114
+Target balance (churned=1/0)    : 514 / 1886 (21.42% churn)
+
+Engineered recharge feature summary (min / median / max):
+  n_success_6m  : min=0, median=5.0, max=6, missing=0
+  n_failed_6m   : min=0, median=0.0, max=5, missing=0
+  recency_days  : min=3, median=18.0, max=150, missing=76
+
+2. THREE-WAY STRATIFIED SPLIT (60% / 20% / 20%, random_state=42)
+------------------------------------------------------------------------
+  train     : 1440 rows | 308 churners (21.39%) | 1132 retained
+  validation:  480 rows | 103 churners (21.46%) |  377 retained
+  test      :  480 rows | 103 churners (21.46%) |  377 retained
+
+3. TARGET LEAKAGE EXPERIMENT (RandomForestClassifier, n_estimators=100, random_state=42)
+------------------------------------------------------------------------
+Leakage columns tested in Experiment 1 : closure_request_logged, next_cycle_recharge_inr
+Experiment 1 (WITH leakage)    -> Validation Accuracy: 0.9833 | Churn F1: 0.9612
+Experiment 2 (WITHOUT leakage) -> Validation Accuracy: 0.8229 | Churn F1: 0.5087
+Inflation due to leakage       -> Accuracy: +0.1604 | Churn F1: +0.4525
+
+4. VALIDATION STATUS
+------------------------------------------------------------------------
+All Task 2 assertions PASSED (no test rows touched during preprocessing or fitting).
+========================================================================

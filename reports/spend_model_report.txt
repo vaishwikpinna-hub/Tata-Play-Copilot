@@ -1,0 +1,48 @@
+============================================================================
+PART C — TASK 3: COLLINEARITY & SPEND PREDICTION MODEL REPORT
+============================================================================
+1. VIEWING FEATURE CORRELATION ANALYSIS (6 PAIRS)
+----------------------------------------------------------------------------
+             feature_1             feature_2  pearson_r  abs_pearson_r  gt_0_90
+hours_watched_per_week     hd_hours_per_week     0.9788         0.9788     True
+hours_watched_per_week sports_hours_per_week     0.9469         0.9469     True
+hours_watched_per_week      channels_watched     0.9378         0.9378     True
+     hd_hours_per_week sports_hours_per_week     0.9267         0.9267     True
+     hd_hours_per_week      channels_watched     0.9208         0.9208     True
+ sports_hours_per_week      channels_watched     0.8914         0.8914    False
+
+2. RETAINED SUBSCRIBER SPEND MODELS (churned == 0, train=1,508, test=378)
+----------------------------------------------------------------------------
+           model  best_alpha  mean_cv_r2  test_r2  test_mae  test_rmse
+LinearRegression         NaN         NaN    0.993   20.1567    24.7015
+           Ridge        0.01      0.9941    0.993   20.1564    24.7010
+           Lasso        0.10      0.9941    0.993   20.1135    24.6488
+
+3. LASSO FEATURE SELECTION (best alpha = 0.1)
+----------------------------------------------------------------------------
+  monthly_recharge_inr    : +269.599989
+  tenure_months           : +0.000000
+  hours_watched_per_week  : -0.000000
+  hd_hours_per_week       : +30.980261
+  sports_hours_per_week   : +23.867188
+  channels_watched        : +0.000000
+  support_calls_90d       : -0.930926
+Exact-zero coefficients: tenure_months, hours_watched_per_week, channels_watched
+
+4. COEFFICIENT STABILITY EXPERIMENT (hours_watched_per_week across five 80% samples)
+----------------------------------------------------------------------------
+ subsample_random_state  subsample_rows  ols_hours_watched_coef  ridge_alpha30_hours_watched_coef
+                      0            1206                 -5.7315                           13.2598
+                      1            1206                 -1.7122                           15.5537
+                      2            1206                 -4.8386                           13.5812
+                      3            1206                 -7.7364                           13.0237
+                      4            1206                 -4.7335                           13.7861
+Population std (ddof=0) LinearRegression : 1.9451
+Population std (ddof=0) Ridge(alpha=30)  : 0.8955
+Note on reference: OLS std (1.9451) matches ~1.95; Ridge(30) std is 0.8955 (~0.90 vs PDF typo 0.090).
+
+5. PERSISTENCE & RELOAD VERIFICATION
+----------------------------------------------------------------------------
+Saved Ridge pipeline    : outputs\ridge_spend_model.joblib (chosen alpha=0.01)
+Reload predictions match: True
+============================================================================

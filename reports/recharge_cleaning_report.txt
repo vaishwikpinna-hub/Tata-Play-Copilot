@@ -1,0 +1,52 @@
+=================================================================
+RECHARGE DATA CLEANING REPORT
+=================================================================
+Raw recharges input  : data\raw\recharges.csv
+Subscribers lookup   : data\clean\subscribers.csv
+Cleaned output       : data\clean\recharges.csv
+Plans table copied   : data\clean\plans.csv
+
+1. ROW COUNTS & DEDUPLICATION
+-----------------------------------------------------------------
+Original recharge rows         : 13,055
+Exact duplicate rows removed   : 60
+Unknown subscriber rows removed: 10
+Final recharge rows            : 12,985
+Invalid subscriber references  : 0
+Distinct subscribers in clean  : 2,332
+
+2. STATUS STANDARDISATION
+-----------------------------------------------------------------
+Raw distinct status spellings  : 6
+Clean canonical values         : 3
+  success   : 11,442 (88.12%)
+  failed    : 1,422 (10.95%)
+  pending   : 121 (0.93%)
+
+3. AMOUNT_INR CLEANING & REBUILD
+-----------------------------------------------------------------
+Amount values rebuilt          : 364
+Cleaned amount_inr dtype       : int64
+Min / Max amount_inr           : INR 199 / INR 1,146
+Successful transactions total  : INR 6,457,573
+
+4. RECHARGE_DATE CONVERSION
+-----------------------------------------------------------------
+In-memory dtype                : datetime64[ns]
+CSV export format              : YYYY-MM-DD (ISO 8601)
+Date range                     : 2025-10-01 to 2026-03-28
+
+5. DATA TYPES & MISSING VALUES (CLEANED RECHARGES)
+-----------------------------------------------------------------
+                        Dtype  Missing Count
+recharge_id            object              0
+subscriber_id          object              0
+recharge_date  datetime64[ns]              0
+amount_inr              int64              0
+status                 string              0
+channel                object              0
+
+6. VALIDATION STATUS
+-----------------------------------------------------------------
+All assignment reference assertions PASSED.
+=================================================================

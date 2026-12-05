@@ -1,0 +1,71 @@
+{
+  "model_type": "Pipeline(StandardScaler + Ridge)",
+  "target": "next_cycle_recharge_inr",
+  "training_population": "Retained subscribers (churned == 0)",
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "train_rows": 1508,
+    "test_rows": 378
+  },
+  "predictors": [
+    "monthly_recharge_inr",
+    "tenure_months",
+    "hours_watched_per_week",
+    "hd_hours_per_week",
+    "sports_hours_per_week",
+    "channels_watched",
+    "support_calls_90d"
+  ],
+  "alpha_grid": [
+    0.001,
+    0.01,
+    0.1,
+    0.5,
+    1,
+    2,
+    3,
+    10,
+    30,
+    100
+  ],
+  "chosen_ridge_alpha": 0.01,
+  "chosen_lasso_alpha": 0.1,
+  "metrics": [
+    {
+      "model": "LinearRegression",
+      "best_alpha": NaN,
+      "mean_cv_r2": NaN,
+      "test_r2": 0.992995,
+      "test_mae": 20.156735,
+      "test_rmse": 24.701481
+    },
+    {
+      "model": "Ridge",
+      "best_alpha": 0.01,
+      "mean_cv_r2": 0.994115,
+      "test_r2": 0.992995,
+      "test_mae": 20.156357,
+      "test_rmse": 24.701032
+    },
+    {
+      "model": "Lasso",
+      "best_alpha": 0.1,
+      "mean_cv_r2": 0.994121,
+      "test_r2": 0.993025,
+      "test_mae": 20.113494,
+      "test_rmse": 24.648755
+    }
+  ],
+  "lasso_zero_features": [
+    "tenure_months",
+    "hours_watched_per_week",
+    "channels_watched"
+  ],
+  "stability_std_ddof0": {
+    "ols_hours_watched": 1.945144,
+    "ridge_alpha30_hours_watched": 0.895522
+  },
+  "joblib_reload_predictions_identical": true,
+  "model_path": "outputs\\ridge_spend_model.joblib"
+}

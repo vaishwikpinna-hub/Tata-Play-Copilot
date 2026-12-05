@@ -1,0 +1,41 @@
+============================================================================
+PART C — TASKS 1 & 2: K-MEANS SEGMENTATION & PROFILING REPORT
+============================================================================
+Subscribers clustered : 2,400
+Clustering features   : tenure_months, hours_watched_per_week, monthly_recharge_inr (StandardScaler)
+Note                  : churned used ONLY post-hoc to profile segments.
+
+1. K-MEANS SWEEP (K = 2..8, n_init=10, random_state=42)
+----------------------------------------------------------------------------
+ k  inertia  silhouette_score
+ 2   3728.2             0.420
+ 3   2813.0             0.346
+ 4   2193.9             0.340
+ 5   1781.1             0.343
+ 6   1502.5             0.344
+ 7   1292.8             0.364
+ 8   1191.4             0.336
+
+Chosen K : 4 (balances elbow bend from K=2..4 with four actionable DTH personas)
+
+2. K=4 SEGMENT PROFILES
+----------------------------------------------------------------------------
+ segment_id          segment_name  subscriber_count  mean_tenure_months  mean_hours_watched_per_week  mean_monthly_recharge_inr  churn_count  churn_rate_pct
+          2               Premium               480               34.20                        33.64                     942.32           51           10.62
+          1        Loyal Mid-Tier               543               34.16                        22.24                     559.73           73           13.44
+          3               At-Risk               784                6.32                        14.85                     513.51          257           32.78
+          0 Low-Engagement Budget               593               23.58                         7.08                     301.33          133           22.43
+
+3. NEW SUBSCRIBER ASSIGNMENT (tenure=4, hours=15, monthly_recharge_inr=520)
+----------------------------------------------------------------------------
+Scaled features : [-1.2063, -0.3226, -0.1429]
+Euclidean distances to centroids:
+  Segment 0 (Low-Engagement Budget): 1.7083
+  Segment 1 (Loyal Mid-Tier       ): 2.0937
+  Segment 2 (Premium              ): 3.1170
+  Segment 3 (At-Risk              ): 0.1529
+Nearest centroid        : Segment 3 (At-Risk)
+Nearest / Next-nearest  : 0.1529 / 1.7083
+Matches kmeans.predict(): True
+Saved assignments       : outputs\segments.csv (2400 rows)
+============================================================================

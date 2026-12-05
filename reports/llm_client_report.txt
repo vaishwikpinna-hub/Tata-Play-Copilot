@@ -1,0 +1,25 @@
+==============================================================================
+PART D — TASK 1: LLM CLIENT VERIFICATION REPORT
+==============================================================================
+Endpoint (mock default) : https://openrouter.ai/api/v1/chat/completions
+Model                   : openai/gpt-4o-mini
+Retry policy            : HTTP 429 only, max 3 retries, delays = (0.05s, 0.10s, 0.20s)
+Fail-fast errors        : HTTP 400, 401, 404
+
+DEMONSTRATION RESULTS:
+------------------------------------------------------------------------------
+A. Missing Authorization Header (HTTP 401)
+  PASS -> Raised LLMAPIError with HTTP 401: Missing or invalid Authorization header
+B. Incorrect URL (HTTP 404)
+  PASS -> Raised LLMAPIError with HTTP 404 for 'https://openrouter.ai/api/v1/invalid-endpoint': Not Found
+C. Token Truncation (max_tokens=3, finish_reason='length')
+  PASS -> reply='I am' | finish_reason='length' | truncated=True | warning_issued=True
+D. Conversation Memory (Isolated vs Multi-Turn)
+  PASS -> Isolated: 'I do not know your name.' | Multi-turn: 'Your name is Asha.'
+E. Rate-Limit Recovery (30 Requests -> 3 Retries -> 33 POSTs)
+  PASS -> Completed requests=30 | Recovered 429s=3 | Actual mock POST calls=33
+
+VALIDATION STATUS:
+------------------------------------------------------------------------------
+All 5 LLM client demonstrations PASSED.
+==============================================================================

@@ -1,0 +1,48 @@
+========================================================================
+PART B — TASK 3: PREPROCESSING WITHOUT LEAKAGE REPORT
+========================================================================
+Training rows fitted          : 1440
+Validation rows transformed   : 480 (never fitted)
+Test rows                     : Not touched in Task 3
+Input numerical features      : 12
+Input categorical features    : 4
+Output transformed columns    : 31
+Learned median age (train)    : 38.0
+Train scaler mean tenure_months: 22.6528
+Full-data mean tenure_months   : 22.4600
+Difference (train - full)      : +0.1928
+Missing values after transform : train=0, validation=0
+
+Transformed feature names (31):
+   1. num__tenure_months
+   2. num__age
+   3. num__add_on_count
+   4. num__monthly_recharge_inr
+   5. num__hours_watched_per_week
+   6. num__hd_hours_per_week
+   7. num__sports_hours_per_week
+   8. num__channels_watched
+   9. num__support_calls_90d
+  10. num__n_success_6m
+  11. num__n_failed_6m
+  12. num__recency_days
+  13. cat__city_Bengaluru
+  14. cat__city_Chennai
+  15. cat__city_Delhi
+  16. cat__city_Hyderabad
+  17. cat__city_Kolkata
+  18. cat__city_Mumbai
+  19. cat__city_Pune
+  20. cat__plan_id_P01
+  21. cat__plan_id_P02
+  22. cat__plan_id_P03
+  23. cat__plan_id_P04
+  24. cat__plan_id_P05
+  25. cat__plan_id_P06
+  26. cat__payment_mode_Card
+  27. cat__payment_mode_Cash
+  28. cat__payment_mode_NetBanking
+  29. cat__payment_mode_UPI
+  30. cat__auto_renew_No
+  31. cat__auto_renew_Yes
+========================================================================

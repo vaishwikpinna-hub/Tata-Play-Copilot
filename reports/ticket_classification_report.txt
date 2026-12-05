@@ -1,0 +1,45 @@
+================================================================================
+PART D — TASK 2: PROMPT DESIGN & FEW-SHOT TICKET CLASSIFICATION REPORT
+================================================================================
+Raw tickets        : 150
+Dropped ('...')    : 4
+Classified tickets : 146
+Few-shot examples  : 13 (from data\raw\few_shot_examples.csv)
+Output CSV         : outputs\ticket_classification.csv
+
+1. PROMPT STRATEGY COMPARISON
+--------------------------------------------------------------------------------
+Prompt A — Weak                    | Valid:   0/146 | Correct:   0/146 | Accuracy:   0.00% | 429s recovered: 18 | Mock POST calls: 164
+Prompt B — Strong Zero-Shot        | Valid: 146/146 | Correct: 123/146 | Accuracy:  84.25% | 429s recovered: 18 | Mock POST calls: 164
+Prompt C — Few-Shot (13 examples)  | Valid: 146/146 | Correct: 142/146 | Accuracy:  97.26% | 429s recovered: 18 | Mock POST calls: 164
+
+2. SAMPLE WEAK PROMPT OUTPUT (first 3 tickets)
+--------------------------------------------------------------------------------
+  T0001: This looks like a cancellation ticket because the customer mentions cancel.
+  T0002: This looks like a billing ticket because the customer mentions charged.
+  T0003: This looks like a cancellation ticket because the customer mentions closing.
+
+3. ALL FOUR FEW-SHOT MISCLASSIFIED TICKETS
+--------------------------------------------------------------------------------
+  T0041 | True: plan_change | Few-Shot Pred: billing | Zero-Shot Pred: billing
+    Text: Subscriber ID TP01253. My last recharge went through fine, now I want to move to the Premium plan.
+  T0094 | True: cancellation | Few-Shot Pred: signal | Zero-Shot Pred: signal
+    Text: I want to cancel my subscription because the picture keeps freezing.
+  T0110 | True: signal | Few-Shot Pred: cancellation | Zero-Shot Pred: signal
+    Text: Subscriber ID TP00447. I do not want to cancel, but there is no signal since last night.
+  T0136 | True: signal | Few-Shot Pred: cancellation | Zero-Shot Pred: signal
+    Text: Subscriber ID TP02248. I do not want to cancel, but there is no signal since last night. Please help.
+
+Common Intent Explanation:
+  All four misclassified tickets (T0041, T0094, T0110, T0136) are mixed-intent
+  messages that mention a secondary or negated topic alongside the customer's
+  primary request (e.g., mentioning a successful recharge before a plan change,
+  citing picture freezing as the reason for cancellation, or stating 'I do not
+  want to cancel' before reporting a signal outage). Because the classifier scores
+  individual keywords and few-shot token overlaps without parsing clause priority
+  or negation, the secondary/negated keywords outweigh the true primary intent.
+
+4. VALIDATION STATUS
+--------------------------------------------------------------------------------
+All Task 2 reference metrics, POST call counts, and CSV checks PASSED.
+================================================================================

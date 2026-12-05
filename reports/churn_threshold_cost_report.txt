@@ -1,0 +1,52 @@
+============================================================================
+PART B — TASK 6: VALIDATION THRESHOLD & BUSINESS COST ANALYSIS
+============================================================================
+Business Cost Formula : FN * INR 1200 + FP * INR 300
+Thresholds Searched   : 0.10 to 0.90 in steps of 0.05 (17 points per model)
+Selection Scope       : Validation set ONLY (480 rows, 103 churners)
+
+CANDIDATE MODEL COMPARISON (Validation Best-Cost Thresholds):
+  Tuned Logistic Regression (C=100) -> best threshold=0.20, cost=INR 56,400, F1=0.5619, precision=0.4286, recall=0.8155
+  Tuned Random Forest ({'n_estimators': 100, 'max_depth': 8, 'max_features': 5, 'random_state': 42}) -> best threshold=0.30, cost=INR 53,100, F1=0.6129, precision=0.5241, recall=0.7379
+
+SELECTED MODEL     : Tuned Random Forest
+SELECTED THRESHOLD : 0.30 (lowest validation cost: INR 53,100)
+VALIDATION SAVINGS : INR 22,500 saved vs default threshold 0.50 (INR 75,600 -> INR 53,100)
+
+FULL VALIDATION THRESHOLD SEARCH TABLE:
+                    model  threshold  tn  fp  fn  tp  accuracy  precision  recall     f1  business_cost_inr
+Tuned Logistic Regression       0.10 199 178  10  93    0.6083     0.3432  0.9029 0.4973              65400
+Tuned Logistic Regression       0.15 241 136  17  86    0.6812     0.3874  0.8350 0.5292              61200
+Tuned Logistic Regression       0.20 265 112  19  84    0.7271     0.4286  0.8155 0.5619              56400
+Tuned Logistic Regression       0.25 287  90  28  75    0.7542     0.4545  0.7282 0.5597              60600
+Tuned Logistic Regression       0.30 300  77  32  71    0.7729     0.4797  0.6893 0.5657              61500
+Tuned Logistic Regression       0.35 313  64  36  67    0.7917     0.5115  0.6505 0.5726              62400
+Tuned Logistic Regression       0.40 328  49  41  62    0.8125     0.5586  0.6019 0.5794              63900
+Tuned Logistic Regression       0.45 339  38  46  57    0.8250     0.6000  0.5534 0.5758              66600
+Tuned Logistic Regression       0.50 348  29  53  50    0.8292     0.6329  0.4854 0.5495              72300
+Tuned Logistic Regression       0.55 354  23  57  46    0.8333     0.6667  0.4466 0.5349              75300
+Tuned Logistic Regression       0.60 360  17  62  41    0.8354     0.7069  0.3981 0.5093              79500
+Tuned Logistic Regression       0.65 365  12  64  39    0.8417     0.7647  0.3786 0.5065              80400
+Tuned Logistic Regression       0.70 367  10  69  34    0.8354     0.7727  0.3301 0.4626              85800
+Tuned Logistic Regression       0.75 370   7  72  31    0.8354     0.8158  0.3010 0.4397              88500
+Tuned Logistic Regression       0.80 375   2  76  27    0.8375     0.9310  0.2621 0.4091              91800
+Tuned Logistic Regression       0.85 377   0  82  21    0.8292     1.0000  0.2039 0.3387              98400
+Tuned Logistic Regression       0.90 377   0  91  12    0.8104     1.0000  0.1165 0.2087             109200
+      Tuned Random Forest       0.10 141 236   5  98    0.4979     0.2934  0.9515 0.4485              76800
+      Tuned Random Forest       0.15 209 168  11  92    0.6271     0.3538  0.8932 0.5069              63600
+      Tuned Random Forest       0.20 251 126  15  88    0.7062     0.4112  0.8544 0.5552              55800
+      Tuned Random Forest       0.25 284  93  22  81    0.7604     0.4655  0.7864 0.5848              54300
+      Tuned Random Forest       0.30 308  69  27  76    0.8000     0.5241  0.7379 0.6129              53100
+      Tuned Random Forest       0.35 325  52  36  67    0.8167     0.5630  0.6505 0.6036              58800
+      Tuned Random Forest       0.40 339  38  39  64    0.8396     0.6275  0.6214 0.6244              58200
+      Tuned Random Forest       0.45 349  28  48  55    0.8417     0.6627  0.5340 0.5914              66000
+      Tuned Random Forest       0.50 361  16  59  44    0.8438     0.7333  0.4272 0.5399              75600
+      Tuned Random Forest       0.55 366  11  72  31    0.8271     0.7381  0.3010 0.4276              89700
+      Tuned Random Forest       0.60 374   3  83  20    0.8208     0.8696  0.1942 0.3175             100500
+      Tuned Random Forest       0.65 376   1  89  14    0.8125     0.9333  0.1359 0.2373             107100
+      Tuned Random Forest       0.70 377   0  91  12    0.8104     1.0000  0.1165 0.2087             109200
+      Tuned Random Forest       0.75 377   0  99   4    0.7938     1.0000  0.0388 0.0748             118800
+      Tuned Random Forest       0.80 377   0 102   1    0.7875     1.0000  0.0097 0.0192             122400
+      Tuned Random Forest       0.85 377   0 102   1    0.7875     1.0000  0.0097 0.0192             122400
+      Tuned Random Forest       0.90 377   0 103   0    0.7854     0.0000  0.0000 0.0000             123600
+============================================================================

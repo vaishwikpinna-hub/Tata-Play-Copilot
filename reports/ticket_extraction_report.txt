@@ -1,0 +1,46 @@
+==============================================================================
+PART D — TASK 3: VALIDATED STRUCTURED EXTRACTION REPORT
+==============================================================================
+1. PYDANTIC VALIDATION DEMONSTRATIONS
+------------------------------------------------------------------------------
+Demo 1 (urgency='3') -> VALID: {'subscriber_id': 'TP00001', 'category': 'billing', 'urgency': 3, 'wants_refund': True} (type(urgency)=int)
+Demo 2 (urgency=9) -> ValidationError: field=('urgency',), type=less_than_equal, msg=Input should be less than or equal to 5
+Demo 3 (category='refund') -> ValidationError: field=('category',), type=literal_error, msg=Input should be 'billing', 'signal', 'plan_change', 'cancellation' or 'other'
+
+2. EXTRACTION OUTCOME COUNTS (150 TICKETS)
+------------------------------------------------------------------------------
+Total tickets processed    : 150
+Valid on first attempt     : 118
+Valid after one retry      : 28
+Manual review (exhausted)  : 4
+First-attempt failures     : 32
+Rate limits (429) recovered: 23
+Total mock POST calls      : 209
+
+3. FIRST-ATTEMPT FAILURE BREAKDOWN
+------------------------------------------------------------------------------
+Invalid JSON total         : 16
+  - Wrapped in chatty prose: 12
+  - Unreadable ('...')     : 4
+Schema validation failures : 16
+  - urgency=7 (out of 1-5) : 6
+  - invalid category       : 10
+
+4. VALID RECORD FIELD COUNTS (AMONG 146 VALID RECORDS)
+------------------------------------------------------------------------------
+wants_refund = true        : 31
+subscriber_id = null       : 75
+
+5. MANUAL REVIEW TICKETS & PRODUCTION PROCEDURE
+------------------------------------------------------------------------------
+Manual review ticket IDs   : T0018, T0059, T0104, T0141
+Production procedure       : Route 'manual_review' records to a human support
+  triage queue alongside the raw ticket text and validation failure log;
+  if the ticket is unreadable ('...' or empty), trigger an automated clarification
+  reply to the subscriber while preventing unvalidated data from entering billing
+  or CRM automation workflows.
+
+6. VALIDATION STATUS
+------------------------------------------------------------------------------
+All Task 3 assertions PASSED.
+==============================================================================

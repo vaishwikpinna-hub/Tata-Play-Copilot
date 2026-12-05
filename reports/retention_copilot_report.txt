@@ -1,0 +1,67 @@
+========================================================================================
+PART D — TASK 5: RETENTION COPILOT VERIFICATION REPORT
+========================================================================================
+SQLite Database       : data\tataplay.db
+Saved Churn Model     : outputs\churn_model.joblib (read-only; never retrained)
+Priority Subscribers  : outputs\retention_priority.csv (15 rows)
+JSONL Output          : outputs\retention_briefs.jsonl (15 lines)
+Shared Feature Check  : Rebuilt 2,400-row table from SQLite == churn_modelling_table.csv (True)
+Max Probability Diff  : 4.79e-07 (4-decimal agreement PASSED)
+Validation Retries    : 0
+Rate Limits Recovered : 1
+Total Mock POST Calls : 16
+
+1. ALL 15 SUBSCRIBER RETENTION BRIEFS
+----------------------------------------------------------------------------------------
+subscriber_id        segment  orig_p  rescore_p   band  ten  nf6m                  rule_category               policy_source  att
+      TP00798        Premium  0.8176     0.8176   High   13     3 Auto-renew and grace extension retention_offers_policy.txt    1
+      TP02346        Premium  0.7270     0.7270   High   52     4 Auto-renew and grace extension retention_offers_policy.txt    1
+      TP02228        Premium  0.5828     0.5828   High   22     1               Loyalty discount retention_offers_policy.txt    1
+      TP00923        Premium  0.5319     0.5319   High   46     1               Loyalty discount retention_offers_policy.txt    1
+      TP00986        At-Risk  0.7046     0.7046   High    0     0               Free add-on pack retention_offers_policy.txt    1
+      TP00453        At-Risk  0.5758     0.5758   High    6     1               Free add-on pack retention_offers_policy.txt    1
+      TP00061        At-Risk  0.6887     0.6887   High    0     0               Free add-on pack retention_offers_policy.txt    1
+      TP01620        At-Risk  0.6533     0.6533   High    5     1               Free add-on pack retention_offers_policy.txt    1
+      TP00188 Loyal Mid-Tier  0.6572     0.6572   High   38     3 Auto-renew and grace extension retention_offers_policy.txt    1
+      TP02317        Premium  0.4429     0.4429   High   34     2               Loyalty discount retention_offers_policy.txt    1
+      TP01548        Premium  0.3662     0.3662 Medium   34     2             No retention offer retention_offers_policy.txt    1
+      TP01015        Premium  0.4021     0.4021   High   16     2               Loyalty discount retention_offers_policy.txt    1
+      TP00834        At-Risk  0.6513     0.6513   High   10     2               Free add-on pack retention_offers_policy.txt    1
+      TP00447        At-Risk  0.4435     0.4435   High    1     0               Free add-on pack retention_offers_policy.txt    1
+      TP02113 Loyal Mid-Tier  0.7454     0.7454   High   50     3 Auto-renew and grace extension retention_offers_policy.txt    1
+
+Detailed Recommended Actions:
+  - TP00798 [High] -> Offer an auto-renew setup call and a 7 day grace extension. (source: retention_offers_policy.txt)
+  - TP02346 [High] -> Offer an auto-renew setup call and a 7 day grace extension. (source: retention_offers_policy.txt)
+  - TP02228 [High] -> Offer a loyalty discount of 15 percent on the next three recharges. (source: retention_offers_policy.txt)
+  - TP00923 [High] -> Offer a loyalty discount of 15 percent on the next three recharges. (source: retention_offers_policy.txt)
+  - TP00986 [High] -> Offer a free add-on pack for 2 months. (source: retention_offers_policy.txt)
+  - TP00453 [High] -> Offer a free add-on pack for 2 months. (source: retention_offers_policy.txt)
+  - TP00061 [High] -> Offer a free add-on pack for 2 months. (source: retention_offers_policy.txt)
+  - TP01620 [High] -> Offer a free add-on pack for 2 months. (source: retention_offers_policy.txt)
+  - TP00188 [High] -> Offer an auto-renew setup call and a 7 day grace extension. (source: retention_offers_policy.txt)
+  - TP02317 [High] -> Offer a loyalty discount of 15 percent on the next three recharges. (source: retention_offers_policy.txt)
+  - TP01548 [Medium] -> No retention offer applies; keep monitoring the account. (source: retention_offers_policy.txt)
+  - TP01015 [High] -> Offer a loyalty discount of 15 percent on the next three recharges. (source: retention_offers_policy.txt)
+  - TP00834 [High] -> Offer a free add-on pack for 2 months. (source: retention_offers_policy.txt)
+  - TP00447 [High] -> Offer a free add-on pack for 2 months. (source: retention_offers_policy.txt)
+  - TP02113 [High] -> Offer an auto-renew setup call and a 7 day grace extension. (source: retention_offers_policy.txt)
+
+2. RISK BAND & ACTION DISTRIBUTIONS (ACTUAL COMPUTED VS. PDF REFERENCE)
+----------------------------------------------------------------------------------------
+Actual Valid Briefs  : 15 (PDF ref: 15)
+Actual Risk Bands    : {'High': 14, 'Medium': 1} (PDF ref: High=13, Medium=2)
+Actual Actions       : {'Free add-on pack': 6, 'Auto-renew and grace extension': 4, 'Loyalty discount': 4, 'No retention offer': 1}
+  (PDF ref: Auto-renew=4, Loyalty discount=4, Free add-on=5, No retention offer=2)
+Policy Sources Cited : {'retention_offers_policy.txt': 15}
+Note on Actual vs. PDF Reference Counts:
+  Subscriber TP01015 scores rescored_churn_probability = 0.402137 (>= 0.40 -> High risk,
+  tenure=16, failed=2 -> Loyalty discount) and TP00447 scores 0.443485 (>= 0.40 -> High risk,
+  tenure=1, failed=0 -> Free add-on pack), while TP01548 scores 0.366243 (Medium -> No offer).
+  All counts above are computed strictly from the saved Part B model and Part C top-15 data
+  without hardcoding or manipulating probabilities.
+
+3. VALIDATION STATUS
+----------------------------------------------------------------------------------------
+All Task 5 integrity, probability, RAG citation, Pydantic, and rule checks PASSED.
+========================================================================================

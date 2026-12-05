@@ -1,0 +1,366 @@
+==============================================================================================
+TATA PLAY SUBSCRIBER RETENTION & SUPPORT COPILOT — FINAL PROJECT-WIDE AUDIT
+==============================================================================================
+Overall Audit Status : READY AFTER MINOR CORRECTIONS
+Check Summary        : PASS=112 | WARNING=1 | BLOCKER=0 | NOT VERIFIABLE=2
+
+1. PROJECT STRUCTURE INVENTORY (excluding .venv/, __pycache__/, .git/)
+----------------------------------------------------------------------------------------------
+                                          path       type    size                  required  exists
+                              generate_data.py         py   17924   Yes (Part A (Supplied))    True
+                                   mock_llm.py         py   10968 Yes (Part A/D (Supplied))    True
+                             audit_raw_data.py         py    3216              Yes (Part A)    True
+                          clean_subscribers.py         py   11482              Yes (Part A)    True
+                            clean_recharges.py         py   11708              Yes (Part A)    True
+                            run_sql_queries.py         py   19134              Yes (Part A)    True
+                              requirements.txt        txt    2382      Yes (Project Config)    True
+                                    .gitignore .gitignore      71          Yes (Git Config)    True
+                                     README.md         md   50612       Yes (Documentation)    True
+                      data/raw/subscribers.csv        csv  167656          Yes (Part A Raw)    True
+                        data/raw/recharges.csv        csv  585310          Yes (Part A Raw)    True
+                            data/raw/plans.csv        csv     211          Yes (Part A Raw)    True
+                          data/raw/tickets.csv        csv   14671          Yes (Part A Raw)    True
+                data/raw/few_shot_examples.csv        csv     879          Yes (Part A Raw)    True
+                      data/raw/policy_eval.csv        csv    1494          Yes (Part A Raw)    True
+                    data/clean/subscribers.csv        csv  171746        Yes (Part A Clean)    True
+                      data/clean/recharges.csv        csv  580736        Yes (Part A Clean)    True
+                          data/clean/plans.csv        csv     211        Yes (Part A Clean)    True
+         data/policies/cancellation_policy.txt        txt     665       Yes (Part A Policy)    True
+          data/policies/plan_change_policy.txt        txt     753       Yes (Part A Policy)    True
+  data/policies/recharge_and_refund_policy.txt        txt     972       Yes (Part A Policy)    True
+     data/policies/retention_offers_policy.txt        txt     852       Yes (Part A Policy)    True
+    data/policies/technical_support_policy.txt        txt     719       Yes (Part A Policy)    True
+                              data/tataplay.db         db  856064       Yes (Part A SQLite)    True
+                               sql/queries.sql        sql    2688          Yes (Part A SQL)    True
+                    reports/raw_data_audit.txt        txt    3322       Yes (Part A Report)    True
+        reports/subscriber_cleaning_report.txt        txt    3025       Yes (Part A Report)    True
+          reports/recharge_cleaning_report.txt        txt    2136       Yes (Part A Report)    True
+                 reports/sql_query_results.txt        txt   10820       Yes (Part A Report)    True
+                                   features.py         py    3573     Yes (Part B/D Shared)    True
+                          build_churn_table.py         py   13094              Yes (Part B)    True
+                        train_evaluate_tune.py         py   21896              Yes (Part B)    True
+                    threshold_cost_analysis.py         py   22493              Yes (Part B)    True
+             outputs/churn_split_manifest.json       json   44419       Yes (Part B Output)    True
+             outputs/churn_modelling_table.csv        csv  170952       Yes (Part B Output)    True
+       outputs/baseline_validation_metrics.csv        csv     534       Yes (Part B Output)    True
+         outputs/decision_tree_depth_sweep.csv        csv     598       Yes (Part B Output)    True
+               outputs/logistic_cv_results.csv        csv     279       Yes (Part B Output)    True
+          outputs/random_forest_cv_results.csv        csv    2388       Yes (Part B Output)    True
+          outputs/threshold_search_results.csv        csv    4022       Yes (Part B Output)    True
+                    outputs/churn_model.joblib     joblib 1533179        Yes (Part B Model)    True
+                       outputs/test_scores.csv        csv    9578       Yes (Part B Output)    True
+                   outputs/model_metadata.json       json    5233     Yes (Part B Metadata)    True
+reports/churn_feature_split_leakage_report.txt        txt    2526       Yes (Part B Report)    True
+        reports/churn_preprocessing_report.txt        txt    1613       Yes (Part B Report)    True
+ reports/churn_baseline_overfitting_report.txt        txt    1815       Yes (Part B Report)    True
+               reports/churn_tuning_report.txt        txt    5234       Yes (Part B Report)    True
+       reports/churn_threshold_cost_report.txt        txt    4931       Yes (Part B Report)    True
+     reports/churn_final_evaluation_report.txt        txt    3261       Yes (Part B Report)    True
+                 segment_and_spend_analysis.py         py   22069              Yes (Part C)    True
+                   build_retention_priority.py         py    5452              Yes (Part C)    True
+                          outputs/segments.csv        csv   57742       Yes (Part C Output)    True
+                 outputs/kmeans_comparison.csv        csv     309       Yes (Part C Output)    True
+               outputs/spend_model_metrics.csv        csv     307       Yes (Part C Output)    True
+           outputs/spend_model_correlation.csv        csv     558       Yes (Part C Output)    True
+             outputs/coefficient_stability.csv        csv     324       Yes (Part C Output)    True
+                outputs/retention_priority.csv        csv     751       Yes (Part C Output)    True
+              outputs/ridge_spend_model.joblib     joblib    1593        Yes (Part C Model)    True
+             outputs/spend_model_metadata.json       json    1582     Yes (Part C Metadata)    True
+               reports/segmentation_report.txt        txt    2470       Yes (Part C Report)    True
+                reports/spend_model_report.txt        txt    3119       Yes (Part C Report)    True
+            reports/revenue_at_risk_report.txt        txt    2658       Yes (Part C Report)    True
+                                 llm_client.py         py    7013              Yes (Part D)    True
+                            demo_llm_client.py         py    6266              Yes (Part D)    True
+                          ticket_classifier.py         py   10563              Yes (Part D)    True
+                           ticket_extractor.py         py   11827              Yes (Part D)    True
+                           policy_assistant.py         py   20439              Yes (Part D)    True
+                                    copilot.py         py   18874              Yes (Part D)    True
+             outputs/ticket_classification.csv        csv    5241       Yes (Part D Output)    True
+              outputs/ticket_extractions.jsonl      jsonl   23149       Yes (Part D Output)    True
+                          outputs/rag_eval.csv        csv    5502       Yes (Part D Output)    True
+                outputs/retention_briefs.jsonl      jsonl    9497       Yes (Part D Output)    True
+                 reports/llm_client_report.txt        txt    1481       Yes (Part D Report)    True
+      reports/ticket_classification_report.txt        txt    3055       Yes (Part D Report)    True
+          reports/ticket_extraction_report.txt        txt    2407       Yes (Part D Report)    True
+                 reports/policy_rag_report.txt        txt    6479       Yes (Part D Report)    True
+          reports/retention_copilot_report.txt        txt    6035       Yes (Part D Report)    True
+                        final_project_audit.py         py   38367   No (Supplemental/Audit)    True
+               reports/final_project_audit.txt        txt   23953   No (Supplemental/Audit)    True
+        reports/part_c_verification_report.txt        txt   11487   No (Supplemental/Audit)    True
+                              verify_part_c.py         py   29849   No (Supplemental/Audit)    True
+
+Supplemental/Audit files outside core rubric list: ['final_project_audit.py (38,367 B)', 'reports/final_project_audit.txt (23,953 B)', 'reports/part_c_verification_report.txt (11,487 B)', 'verify_part_c.py (29,849 B)']
+
+2. FILE PRESENCE CHECKS
+----------------------------------------------------------------------------------------------
+  [PASS          ] Required file: generate_data.py
+      -> size=17,924 bytes
+  [PASS          ] Required file: mock_llm.py
+      -> size=10,968 bytes
+  [PASS          ] Required file: audit_raw_data.py
+      -> size=3,216 bytes
+  [PASS          ] Required file: clean_subscribers.py
+      -> size=11,482 bytes
+  [PASS          ] Required file: clean_recharges.py
+      -> size=11,708 bytes
+  [PASS          ] Required file: run_sql_queries.py
+      -> size=19,134 bytes
+  [PASS          ] Required file: requirements.txt
+      -> size=2,382 bytes
+  [PASS          ] Required file: .gitignore
+      -> size=71 bytes
+  [PASS          ] Required file: README.md
+      -> size=50,612 bytes
+  [PASS          ] Required file: data/raw/subscribers.csv
+      -> size=167,656 bytes
+  [PASS          ] Required file: data/raw/recharges.csv
+      -> size=585,310 bytes
+  [PASS          ] Required file: data/raw/plans.csv
+      -> size=211 bytes
+  [PASS          ] Required file: data/raw/tickets.csv
+      -> size=14,671 bytes
+  [PASS          ] Required file: data/raw/few_shot_examples.csv
+      -> size=879 bytes
+  [PASS          ] Required file: data/raw/policy_eval.csv
+      -> size=1,494 bytes
+  [PASS          ] Required file: data/clean/subscribers.csv
+      -> size=171,746 bytes
+  [PASS          ] Required file: data/clean/recharges.csv
+      -> size=580,736 bytes
+  [PASS          ] Required file: data/clean/plans.csv
+      -> size=211 bytes
+  [PASS          ] Required file: data/policies/cancellation_policy.txt
+      -> size=665 bytes
+  [PASS          ] Required file: data/policies/plan_change_policy.txt
+      -> size=753 bytes
+  [PASS          ] Required file: data/policies/recharge_and_refund_policy.txt
+      -> size=972 bytes
+  [PASS          ] Required file: data/policies/retention_offers_policy.txt
+      -> size=852 bytes
+  [PASS          ] Required file: data/policies/technical_support_policy.txt
+      -> size=719 bytes
+  [PASS          ] Required file: data/tataplay.db
+      -> size=856,064 bytes
+  [PASS          ] Required file: sql/queries.sql
+      -> size=2,688 bytes
+  [PASS          ] Required file: reports/raw_data_audit.txt
+      -> size=3,322 bytes
+  [PASS          ] Required file: reports/subscriber_cleaning_report.txt
+      -> size=3,025 bytes
+  [PASS          ] Required file: reports/recharge_cleaning_report.txt
+      -> size=2,136 bytes
+  [PASS          ] Required file: reports/sql_query_results.txt
+      -> size=10,820 bytes
+  [PASS          ] Required file: features.py
+      -> size=3,573 bytes
+  [PASS          ] Required file: build_churn_table.py
+      -> size=13,094 bytes
+  [PASS          ] Required file: train_evaluate_tune.py
+      -> size=21,896 bytes
+  [PASS          ] Required file: threshold_cost_analysis.py
+      -> size=22,493 bytes
+  [PASS          ] Required file: outputs/churn_split_manifest.json
+      -> size=44,419 bytes
+  [PASS          ] Required file: outputs/churn_modelling_table.csv
+      -> size=170,952 bytes
+  [PASS          ] Required file: outputs/baseline_validation_metrics.csv
+      -> size=534 bytes
+  [PASS          ] Required file: outputs/decision_tree_depth_sweep.csv
+      -> size=598 bytes
+  [PASS          ] Required file: outputs/logistic_cv_results.csv
+      -> size=279 bytes
+  [PASS          ] Required file: outputs/random_forest_cv_results.csv
+      -> size=2,388 bytes
+  [PASS          ] Required file: outputs/threshold_search_results.csv
+      -> size=4,022 bytes
+  [PASS          ] Required file: outputs/churn_model.joblib
+      -> size=1,533,179 bytes
+  [PASS          ] Required file: outputs/test_scores.csv
+      -> size=9,578 bytes
+  [PASS          ] Required file: outputs/model_metadata.json
+      -> size=5,233 bytes
+  [PASS          ] Required file: reports/churn_feature_split_leakage_report.txt
+      -> size=2,526 bytes
+  [PASS          ] Required file: reports/churn_preprocessing_report.txt
+      -> size=1,613 bytes
+  [PASS          ] Required file: reports/churn_baseline_overfitting_report.txt
+      -> size=1,815 bytes
+  [PASS          ] Required file: reports/churn_tuning_report.txt
+      -> size=5,234 bytes
+  [PASS          ] Required file: reports/churn_threshold_cost_report.txt
+      -> size=4,931 bytes
+  [PASS          ] Required file: reports/churn_final_evaluation_report.txt
+      -> size=3,261 bytes
+  [PASS          ] Required file: segment_and_spend_analysis.py
+      -> size=22,069 bytes
+  [PASS          ] Required file: build_retention_priority.py
+      -> size=5,452 bytes
+  [PASS          ] Required file: outputs/segments.csv
+      -> size=57,742 bytes
+  [PASS          ] Required file: outputs/kmeans_comparison.csv
+      -> size=309 bytes
+  [PASS          ] Required file: outputs/spend_model_metrics.csv
+      -> size=307 bytes
+  [PASS          ] Required file: outputs/spend_model_correlation.csv
+      -> size=558 bytes
+  [PASS          ] Required file: outputs/coefficient_stability.csv
+      -> size=324 bytes
+  [PASS          ] Required file: outputs/retention_priority.csv
+      -> size=751 bytes
+  [PASS          ] Required file: outputs/ridge_spend_model.joblib
+      -> size=1,593 bytes
+  [PASS          ] Required file: outputs/spend_model_metadata.json
+      -> size=1,582 bytes
+  [PASS          ] Required file: reports/segmentation_report.txt
+      -> size=2,470 bytes
+  [PASS          ] Required file: reports/spend_model_report.txt
+      -> size=3,119 bytes
+  [PASS          ] Required file: reports/revenue_at_risk_report.txt
+      -> size=2,658 bytes
+  [PASS          ] Required file: llm_client.py
+      -> size=7,013 bytes
+  [PASS          ] Required file: demo_llm_client.py
+      -> size=6,266 bytes
+  [PASS          ] Required file: ticket_classifier.py
+      -> size=10,563 bytes
+  [PASS          ] Required file: ticket_extractor.py
+      -> size=11,827 bytes
+  [PASS          ] Required file: policy_assistant.py
+      -> size=20,439 bytes
+  [PASS          ] Required file: copilot.py
+      -> size=18,874 bytes
+  [PASS          ] Required file: outputs/ticket_classification.csv
+      -> size=5,241 bytes
+  [PASS          ] Required file: outputs/ticket_extractions.jsonl
+      -> size=23,149 bytes
+  [PASS          ] Required file: outputs/rag_eval.csv
+      -> size=5,502 bytes
+  [PASS          ] Required file: outputs/retention_briefs.jsonl
+      -> size=9,497 bytes
+  [PASS          ] Required file: reports/llm_client_report.txt
+      -> size=1,481 bytes
+  [PASS          ] Required file: reports/ticket_classification_report.txt
+      -> size=3,055 bytes
+  [PASS          ] Required file: reports/ticket_extraction_report.txt
+      -> size=2,407 bytes
+  [PASS          ] Required file: reports/policy_rag_report.txt
+      -> size=6,479 bytes
+  [PASS          ] Required file: reports/retention_copilot_report.txt
+      -> size=6,035 bytes
+
+3. PART A AUDIT RESULTS
+----------------------------------------------------------------------------------------------
+  [PASS          ] Raw subscribers.csv row count
+      -> actual=2415, expected=2415
+  [PASS          ] Raw recharges.csv row count
+      -> actual=13055, expected=13055
+  [PASS          ] Raw tickets.csv row count
+      -> actual=150, expected=150
+  [PASS          ] Raw policy_eval.csv row count
+      -> actual=16, expected=16
+  [PASS          ] Raw few_shot_examples.csv row count
+      -> actual=13, expected=13
+  [PASS          ] Clean subscribers.csv rows & unique subscriber_id
+      -> rows=2400, unique=2400
+  [PASS          ] Clean recharges.csv rows & unique recharge_id
+      -> rows=12985, unique=12985
+  [PASS          ] Clean plans.csv rows
+      -> rows=6
+  [PASS          ] Five policy documents in data/policies/
+      -> count=5 (['cancellation_policy.txt', 'plan_change_policy.txt', 'recharge_and_refund_policy.txt', 'retention_offers_policy.txt', 'technical_support_policy.txt'])
+  [PASS          ] SQLite data/tataplay.db PRAGMA integrity_check
+      -> result='ok'
+  [PASS          ] SQLite tables & row counts
+      -> tables=['plans', 'recharges', 'subscribers'], counts={'plans': 6, 'recharges': 12985, 'subscribers': 2400}
+  [PASS          ] Raw CSV timestamps predate cleaning outputs
+      -> raw_older_than_clean=True (timestamps only; no Git baseline)
+  [PASS          ] Part A Task 5 report documents Q3 Bengaluru/Delhi discrepancy transparently
+      -> Q3 Discrepancy Note & 13/13 checks present
+
+4. PART B AUDIT RESULTS
+----------------------------------------------------------------------------------------------
+  [PASS          ] Modelling table rows (2,400), target distribution (514/1886), no leakage cols
+      -> rows=2400, churned=514/1886, leakage_excluded=True
+  [PASS          ] Train/val/test split counts (1440/480/480) & disjointness
+      -> train=1440, val=480, test=480
+  [PASS          ] Saved churn_model.joblib loads & matches test_scores.csv (480 rows)
+      -> max_prob_diff=4.98e-07, threshold=0.3, test_cost=INR 54,900
+  [PASS          ] Leakage validation report & threshold search outputs (34 rows)
+      -> threshold_rows=34, leakage_report_passed=True
+
+5. PART C AUDIT RESULTS
+----------------------------------------------------------------------------------------------
+  [PASS          ] segments.csv has 2,400 unique subscribers assigned once
+      -> rows=2400, unique=2400
+  [PASS          ] kmeans_comparison.csv covers K=2 through K=8
+      -> k_values=[2, 3, 4, 5, 6, 7, 8]
+  [PASS          ] retention_priority.csv (15 rows, descending RAR, >=9 churners)
+      -> rows=15, churned=12/15, total_rar=INR 8,716.53
+  [PASS          ] ridge_spend_model.joblib loads & metadata alpha matches
+      -> type=Pipeline, alpha=0.01
+  [PASS          ] Known Part C discrepancies (0.8955 vs 0.090; RMSE ~24.70) documented
+      -> Documented in README.md and reports/spend_model_report.txt
+
+6. PART D AUDIT RESULTS
+----------------------------------------------------------------------------------------------
+  [PASS          ] llm_client offline mock works & all 5 demos documented
+      -> mock_reply='I do not know your name.'
+  [PASS          ] ticket_classification.csv (146 rows, exact cols, 97.26% few-shot) & report
+      -> rows=146, few_shot_acc=97.26%
+  [PASS          ] ticket_extractions.jsonl (150 lines, 118/28/4, Pydantic valid, 23 429s)
+      -> total=150, first=118, retry=28, manual=4, pydantic_ok=True
+  [PASS          ] rag_eval.csv (16 rows, 12/12 hit@3, 4/4 fallback) & policy_rag_report.txt
+      -> rows=16, hit@3=12/12, fallback=4/4
+  [PASS          ] retention_briefs.jsonl (15 briefs, probs 4-dec, bands, segments, rules, untouched model)
+      -> briefs=15, prob_4dec=True, bands=True, rules=True, model_untouched=True
+  [PASS          ] Task 5 actual vs PDF count difference (14/1 vs 13/2) documented transparently
+      -> Documented in README.md and reports/retention_copilot_report.txt
+
+7. SUPPLIED FILE INTEGRITY
+----------------------------------------------------------------------------------------------
+  [NOT VERIFIABLE] Baseline integrity of supplied mock_llm.py
+      -> Workspace is not a Git repository (.git absent); original file version cannot be independently verified via Git.
+  [NOT VERIFIABLE] Baseline integrity of supplied generate_data.py
+      -> Workspace is not a Git repository (.git absent); original file version cannot be independently verified via Git.
+  [PASS          ] requirements.txt & .gitignore present and non-empty
+      -> requirements.txt lines=125 (pinned environment snapshot), .gitignore exists=True
+
+8. GITHUB READINESS & SECURITY FINDINGS
+----------------------------------------------------------------------------------------------
+  [PASS          ] .gitignore completeness & UTF-8 BOM check
+      -> All expected patterns present without BOM
+  [WARNING       ] Git repository initialization & remote configuration
+      -> Not a Git repository yet (no .git directory, no tracked status or configured remote).
+  [PASS          ] Credential & API-key scan across workspace files
+      -> No secrets or API keys detected
+  [PASS          ] Large file check for GitHub limits (<50 MB warning / <100 MB limit)
+      -> Files >=0.5 MB: ['data/clean/recharges.csv (0.55 MB)', 'data/raw/recharges.csv (0.56 MB)', 'data/tataplay.db (0.82 MB)', 'outputs/churn_model.joblib (1.46 MB)']; files >=50 MB: 0
+
+9. README QUALITY REVIEW
+----------------------------------------------------------------------------------------------
+  [PASS          ] README completeness check across 15 rubric criteria
+      -> All 15 criteria present
+
+10. CODE & OUTPUT VALIDATION
+----------------------------------------------------------------------------------------------
+  [PASS          ] AST syntax validation across all 20 project Python files
+      -> 0 syntax errors
+  [PASS          ] Check for unexpected 0-byte empty files
+      -> 0 empty files
+
+11. KNOWN DOCUMENTED DISCREPANCIES (VERIFIED AGAINST DATA)
+----------------------------------------------------------------------------------------------
+  1) Part A Q3 RANK()=1 counts: Actual Bengaluru=10, Delhi=5 vs PDF Bengaluru=1, Delhi=4.
+  2) Part C Task 3D Ridge(alpha=30) coef std: Actual=0.8955 vs PDF ~0.090.
+  3) Part C Task 3B Spend RMSEs: Actual 24.7015/24.7010/24.6488 vs PDF ~25.09/25.07/25.13.
+  4) Part D Task 5 Risk/Action counts: Actual High=14, Medium=1 (Free add-on=6, No offer=1) vs PDF 13/2 (5/2).
+
+12. FINAL SUBMISSION RECOMMENDATIONS
+----------------------------------------------------------------------------------------------
+  1) Initialize Git repository (git init) and add `.env.*` to .gitignore before pushing to GitHub.
+  2) Optionally add concise standalone sections in README.md for Problem Statement, Objectives,
+     Dataset Description, `pip install -r requirements.txt`, Task 2 (`audit_raw_data.py`),
+     a unified end-to-end execution order, and an `outputs/` + `reports/` directory guide.
+  3) All core technical pipelines, models, SQLite DB, RAG evaluation, and retention briefs
+     passed with ZERO blockers.
+==============================================================================================
