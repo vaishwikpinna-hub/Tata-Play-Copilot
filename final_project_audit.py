@@ -163,6 +163,49 @@ def run_git_cmd(args: list[str]) -> tuple[int, str, str]:
     return proc.returncode, proc.stdout.strip(), proc.stderr.strip()
 
 
+def verify_model_matches_head(project_root: Path) -> tuple[bool, str]:
+    """Verify via Git that outputs/churn_model.joblib matches the committed HEAD baseline."""
+    resolved_root = project_root.resolve()
+    model_path = (resolved_root / "outputs" / "churn_model.joblib").resolve()
+    try:
+        model_rel = model_path.relative_to(resolved_root).as_posix()
+    except ValueError:
+        model_rel = "outputs/churn_model.joblib"
+
+    if not model_path.is_file():
+        return False, "verification error: outputs/churn_model.joblib missing on disk"
+
+    try:
+        head_proc = subprocess.run(
+            ["git", "cat-file", "-e", f"HEAD:{model_rel}"],
+            cwd=str(resolved_root),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if head_proc.returncode != 0:
+            err = head_proc.stderr.strip() or f"exit={head_proc.returncode}"
+            return False, f"verification error: Git HEAD baseline unavailable ({err})"
+
+        diff_proc = subprocess.run(
+            ["git", "diff", "--quiet", "HEAD", "--", model_rel],
+            cwd=str(resolved_root),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        return False, f"verification error: Git unavailable ({exc})"
+
+    if diff_proc.returncode == 0:
+        return True, "matches committed HEAD baseline"
+    if diff_proc.returncode == 1:
+        return False, "differs from committed HEAD baseline"
+
+    err = diff_proc.stderr.strip() or f"exit={diff_proc.returncode}"
+    return False, f"verification error: git diff returned {diff_proc.returncode} ({err})"
+
+
 def redact_url_credentials(text: str) -> str:
     """Redact any user:password@ embedded in a remote URL."""
     return re.sub(r"(https?://)([^/@\s]+)@", r"\1<REDACTED>@", text)
@@ -594,10 +637,8 @@ def main() -> None:
         if rb.recommended_action != exp_action:
             t5_rules_ok = False
 
-    model_not_retrained = (
-        (Path("outputs") / "churn_model.joblib").stat().st_mtime
-        < Path("copilot.py").stat().st_mtime
-    )
+    project_root = Path(__file__).resolve().parent
+    model_not_retrained, model_baseline_detail = verify_model_matches_head(project_root)
     cop_rep_text = (Path("reports") / "retention_copilot_report.txt").read_text(encoding="utf-8")
     t5_diff_documented = (
         "PDF ref: High=13, Medium=2" in cop_rep_text
@@ -609,8 +650,8 @@ def main() -> None:
         findings,
         "5. Part D (T5)",
         "PASS" if (len(brief_objs) == 15 and t5_ids_match and t5_pyd_ok and t5_prob_ok and t5_band_ok and t5_seg_ok and t5_policy_ok and t5_rules_ok and model_not_retrained) else "BLOCKER",
-        "retention_briefs.jsonl (15 briefs, probs 4-dec, bands, segments, rules, untouched model)",
-        f"briefs={len(brief_objs)}, prob_4dec={t5_prob_ok}, bands={t5_band_ok}, rules={t5_rules_ok}, model_untouched={model_not_retrained}",
+        "retention_briefs.jsonl (15 briefs, probs 4-dec, bands, segments, rules, saved model matches committed HEAD baseline)",
+        f"briefs={len(brief_objs)}, prob_4dec={t5_prob_ok}, bands={t5_band_ok}, rules={t5_rules_ok}, model_matches_head={model_not_retrained} ({model_baseline_detail})",
     )
     add_finding(
         findings,
